@@ -1,0 +1,42 @@
+
+.player {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* push header to top, info to bottom */
+  background: #000; /* like Netflix dark background */
+  color: #fff;
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  padding: 20px 30px;
+}
+
+.player-header img {
+  width: 40px;
+  cursor: pointer;
+}
+
+.player-video {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1; /* take all available space in middle */
+}
+
+.player-video iframe {
+  width: 90%;
+  height: 70vh;
+  border-radius: 10px;
+  border: none;
+}
+
+.player-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 30px;
+  font-size: 14px;
+  color: #bbb;
+}

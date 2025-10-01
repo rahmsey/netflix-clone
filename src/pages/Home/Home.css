@@ -1,0 +1,190 @@
+/* ========================= */
+/* HERO SECTION (with YouTube background) */
+/* ========================= */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* ✅ Fullscreen hero */
+  overflow: hidden;
+  margin-bottom: 0;   /* ✅ remove extra bottom spacing */
+  padding-bottom: 0;
+}
+
+/* YouTube background wrapper */
+.banner-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none; /* prevent clicks */
+}
+
+/* Scale iframe like a background video */
+.banner-video iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;   /* 16:9 aspect ratio */
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  border: 0;
+}
+
+/* Top dark overlay for readability */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top, 
+    rgba(0,0,0,0.75) 20%, 
+    rgba(0,0,0,0) 60%
+  );
+  z-index: 0;
+}
+
+/* Bottom fade shadow for smooth transition */
+.hero::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px; /* adjust as needed */
+  background: linear-gradient(
+    to top, 
+    rgba(0,0,0,0.9) 0%, 
+    rgba(0,0,0,0) 100%
+  );
+  z-index: 1; /* above video but below captions */
+  pointer-events: none;
+}
+
+/* Caption anchored bottom-left */
+.hero-caption {
+  position: absolute;
+  bottom: 15%;
+  left: 6%;
+  max-width: 700px;
+  color: #fff;
+  z-index: 2; /* make sure captions stay above fades */
+}
+
+.caption-img {
+  width: 90%;
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+
+.hero-caption p {
+  font-size: 17px;
+  max-width: 650px;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* Buttons */
+.hero-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.hero-btns .btn {
+  border: 0;
+  outline: 0;
+  padding: 8px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.hero-btns .btn img {
+  width: 25px;
+}
+
+.hero-btns .btn.dark-btn {
+  color: white;
+  background: #6d6d6eb3;
+}
+
+.hero-btns .btn:hover {
+  background: #ffffffbf;
+}
+
+.hero-btns .btn.dark-btn:hover {
+  background: #6d6d6e66;
+}
+
+/* ========================= */
+/* MORE CARDS SECTION        */
+/* ========================= */
+.more-cards {
+  padding-left: 6%;
+  margin-top: 0;   /* ✅ removed big gap */
+  padding-top: 20px; /* ✅ small spacing for breathing room */
+}
+
+/* ========================= */
+/* RESPONSIVE STYLING        */
+/* ========================= */
+@media (max-width: 1024px) {
+  .hero-caption .title-cards {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-caption {
+    left: 4%;
+    bottom: 12%;
+  }
+  .caption-img {
+    margin-bottom: 10px;
+    width: 40%;
+  }
+  .hero-caption p {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  .hero-btns .btn img {
+    width: 20px;
+  }
+  .more-cards {
+    padding-left: 4%;
+    margin-top: 0;  /* ✅ keep gap removed on smaller screens too */
+  }
+}
+
+@media (max-width: 500px) {
+  .caption-img {
+    display: none;
+  }
+  .hero-caption {
+    bottom: 10%;
+  }
+  .hero-btns .btn img {
+    width: 15px;
+  }
+  .hero-btns .btn {
+    padding: 4px 10px;
+    gap: 5px;
+    font-size: 10px;
+  }
+}
